@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8fe3585ff28e4e89bd352567fe5c8231" Name="Diagram1">
+        <EntityTypeShape EntityType="Click_time_backend.activity_log" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.bitacora" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.calendar_events" Width="1.5" PointX="3" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.contact" Width="1.5" PointX="3" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.file_attachments" Width="1.5" PointX="3" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.meeting_contacts" Width="1.5" PointX="5.25" PointY="27" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.meeting_projects" Width="1.5" PointX="9.75" PointY="24.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.meeting" Width="1.5" PointX="3" PointY="27.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.project" Width="1.5" PointX="7.5" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.prospect" Width="1.5" PointX="5.25" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.sysdiagram" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.task" Width="1.5" PointX="9.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Click_time_backend.user" Width="1.5" PointX="0.75" PointY="16.75" IsExpanded="true" />
+        <AssociationConnector Association="Click_time_backend.FK__activity___user___7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.fk_bitacora_user" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__calendar___user___619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__contacts__user_i__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__meeting_c__conta__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__prospects__conta__37A5467C" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__file_atta__user___7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__meeting_c__meeti__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__meeting_p__meeti__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__meeting_p__proje__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__meetings__user_i__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__projects__prospe__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__projects__user_i__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__tasks__project_i__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="Click_time_backend.FK__tasks__user_id__75A278F5" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

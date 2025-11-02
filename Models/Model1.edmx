@@ -1,0 +1,1245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Click_time_backend.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="activity_log">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="action" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="affected_entity" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="entity_id" Type="int" Nullable="false" />
+          <Property Name="details" Type="text" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="bitacora">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="title" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="date" Type="date" Nullable="false" />
+          <Property Name="time" Type="time" Precision="7" Nullable="false" />
+          <Property Name="meeting_type" Type="varchar" MaxLength="100" />
+          <Property Name="location_platform" Type="varchar" MaxLength="255" />
+          <Property Name="convener" Type="varchar" MaxLength="255" />
+          <Property Name="participants" Type="text" />
+          <Property Name="meeting_objective" Type="text" />
+          <Property Name="discussed_topics" Type="text" />
+          <Property Name="agreements_and_tasks" Type="text" />
+          <Property Name="conclusions" Type="text" />
+          <Property Name="next_meeting" Type="text" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="calendar_events">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="title" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="description" Type="text" />
+          <Property Name="event_type" Type="varchar" MaxLength="20" />
+          <Property Name="start_date" Type="date" Nullable="false" />
+          <Property Name="end_date" Type="date" />
+          <Property Name="start_time" Type="time" Precision="7" />
+          <Property Name="end_time" Type="time" Precision="7" />
+          <Property Name="all_day" Type="bit" />
+          <Property Name="related_entity_id" Type="int" />
+          <Property Name="relation_type" Type="varchar" MaxLength="20" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="contacts">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="company" Type="varchar" MaxLength="255" />
+          <Property Name="position" Type="varchar" MaxLength="100" />
+          <Property Name="email" Type="varchar" MaxLength="255" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="address" Type="text" />
+          <Property Name="relationship" Type="varchar" MaxLength="100" />
+          <Property Name="tax_id" Type="varchar" MaxLength="13" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="file_attachments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="filename" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="file_type" Type="varchar" MaxLength="100" />
+          <Property Name="file_size" Type="int" />
+          <Property Name="file_path" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="related_entity" Type="varchar" MaxLength="50" />
+          <Property Name="entity_id" Type="int" />
+          <Property Name="description" Type="text" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="meeting_contacts">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="meeting_id" Type="int" Nullable="false" />
+          <Property Name="contact_id" Type="int" Nullable="false" />
+          <Property Name="attendance_type" Type="varchar" MaxLength="20" />
+          <Property Name="confirmed" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="meeting_projects">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="meeting_id" Type="int" Nullable="false" />
+          <Property Name="project_id" Type="int" Nullable="false" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="meetings">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="title" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="description" Type="text" />
+          <Property Name="type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="meeting_date" Type="date" Nullable="false" />
+          <Property Name="start_time" Type="time" Precision="7" Nullable="false" />
+          <Property Name="end_time" Type="time" Precision="7" Nullable="false" />
+          <Property Name="timezone" Type="varchar" MaxLength="50" />
+          <Property Name="location" Type="varchar" MaxLength="500" />
+          <Property Name="meeting_link" Type="text" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="user_role" Type="varchar" MaxLength="100" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="projects">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="prospect_id" Type="int" Nullable="false" />
+          <Property Name="project_name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="service_type" Type="varchar" MaxLength="100" />
+          <Property Name="company" Type="varchar" MaxLength="255" />
+          <Property Name="supervisor" Type="varchar" MaxLength="100" />
+          <Property Name="description" Type="text" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="start_date" Type="date" />
+          <Property Name="estimated_end_date" Type="date" />
+          <Property Name="actual_end_date" Type="date" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="prospects">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="contact_id" Type="int" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="status_date" Type="datetime2" Precision="7" />
+          <Property Name="closing_probability" Type="int" />
+          <Property Name="notes" Type="text" />
+          <Property Name="next_contact_date" Type="date" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="tasks">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="project_id" Type="int" />
+          <Property Name="title" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="description" Type="text" />
+          <Property Name="priority" Type="varchar" MaxLength="20" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="due_date" Type="date" />
+          <Property Name="completed_at" Type="datetime2" Precision="7" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="password_hash" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="active" Type="bit" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <Association Name="FK__activity___user___7A672E12">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="activity_log" Type="Self.activity_log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="activity_log">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__calendar___user___619B8048">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="calendar_events" Type="Self.calendar_events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="calendar_events">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__contacts__user_i__2E1BDC42">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="contacts" Type="Self.contacts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="contacts">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_atta__user___7E37BEF6">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="file_attachments" Type="Self.file_attachments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="file_attachments">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_c__conta__52593CB8">
+          <End Role="contacts" Type="Self.contacts" Multiplicity="1" />
+          <End Role="meeting_contacts" Type="Self.meeting_contacts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="contacts">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_contacts">
+              <PropertyRef Name="contact_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_c__meeti__5165187F">
+          <End Role="meetings" Type="Self.meetings" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meeting_contacts" Type="Self.meeting_contacts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="meetings">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_contacts">
+              <PropertyRef Name="meeting_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_p__meeti__571DF1D5">
+          <End Role="meetings" Type="Self.meetings" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meeting_projects" Type="Self.meeting_projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="meetings">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_projects">
+              <PropertyRef Name="meeting_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_p__proje__5812160E">
+          <End Role="projects" Type="Self.projects" Multiplicity="1" />
+          <End Role="meeting_projects" Type="Self.meeting_projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="projects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_projects">
+              <PropertyRef Name="project_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meetings__user_i__49C3F6B7">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meetings" Type="Self.meetings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meetings">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__projects__prospe__403A8C7D">
+          <End Role="prospects" Type="Self.prospects" Multiplicity="1" />
+          <End Role="projects" Type="Self.projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="prospects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="projects">
+              <PropertyRef Name="prospect_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__projects__user_i__3F466844">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="projects" Type="Self.projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="projects">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__prospects__conta__37A5467C">
+          <End Role="contacts" Type="Self.contacts" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="prospects" Type="Self.prospects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="contacts">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="prospects">
+              <PropertyRef Name="contact_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tasks__project_i__76969D2E">
+          <End Role="projects" Type="Self.projects" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="tasks" Type="Self.tasks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="projects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="tasks">
+              <PropertyRef Name="project_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tasks__user_id__75A278F5">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="tasks" Type="Self.tasks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="tasks">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_bitacora_user">
+          <End Role="users" Type="Self.users" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="bitacora" Type="Self.bitacora" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bitacora">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Click_time_backendStoreContainer">
+          <EntitySet Name="activity_log" EntityType="Self.activity_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bitacora" EntityType="Self.bitacora" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="calendar_events" EntityType="Self.calendar_events" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="contacts" EntityType="Self.contacts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="file_attachments" EntityType="Self.file_attachments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="meeting_contacts" EntityType="Self.meeting_contacts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="meeting_projects" EntityType="Self.meeting_projects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="meetings" EntityType="Self.meetings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="projects" EntityType="Self.projects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="prospects" EntityType="Self.prospects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tasks" EntityType="Self.tasks" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__activity___user___7A672E12" Association="Self.FK__activity___user___7A672E12">
+            <End Role="users" EntitySet="users" />
+            <End Role="activity_log" EntitySet="activity_log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__calendar___user___619B8048" Association="Self.FK__calendar___user___619B8048">
+            <End Role="users" EntitySet="users" />
+            <End Role="calendar_events" EntitySet="calendar_events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__contacts__user_i__2E1BDC42" Association="Self.FK__contacts__user_i__2E1BDC42">
+            <End Role="users" EntitySet="users" />
+            <End Role="contacts" EntitySet="contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_atta__user___7E37BEF6" Association="Self.FK__file_atta__user___7E37BEF6">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_attachments" EntitySet="file_attachments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_c__conta__52593CB8" Association="Self.FK__meeting_c__conta__52593CB8">
+            <End Role="contacts" EntitySet="contacts" />
+            <End Role="meeting_contacts" EntitySet="meeting_contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_c__meeti__5165187F" Association="Self.FK__meeting_c__meeti__5165187F">
+            <End Role="meetings" EntitySet="meetings" />
+            <End Role="meeting_contacts" EntitySet="meeting_contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_p__meeti__571DF1D5" Association="Self.FK__meeting_p__meeti__571DF1D5">
+            <End Role="meetings" EntitySet="meetings" />
+            <End Role="meeting_projects" EntitySet="meeting_projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_p__proje__5812160E" Association="Self.FK__meeting_p__proje__5812160E">
+            <End Role="projects" EntitySet="projects" />
+            <End Role="meeting_projects" EntitySet="meeting_projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meetings__user_i__49C3F6B7" Association="Self.FK__meetings__user_i__49C3F6B7">
+            <End Role="users" EntitySet="users" />
+            <End Role="meetings" EntitySet="meetings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__projects__prospe__403A8C7D" Association="Self.FK__projects__prospe__403A8C7D">
+            <End Role="prospects" EntitySet="prospects" />
+            <End Role="projects" EntitySet="projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__projects__user_i__3F466844" Association="Self.FK__projects__user_i__3F466844">
+            <End Role="users" EntitySet="users" />
+            <End Role="projects" EntitySet="projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__prospects__conta__37A5467C" Association="Self.FK__prospects__conta__37A5467C">
+            <End Role="contacts" EntitySet="contacts" />
+            <End Role="prospects" EntitySet="prospects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tasks__project_i__76969D2E" Association="Self.FK__tasks__project_i__76969D2E">
+            <End Role="projects" EntitySet="projects" />
+            <End Role="tasks" EntitySet="tasks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tasks__user_id__75A278F5" Association="Self.FK__tasks__user_id__75A278F5">
+            <End Role="users" EntitySet="users" />
+            <End Role="tasks" EntitySet="tasks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_bitacora_user" Association="Self.fk_bitacora_user">
+            <End Role="users" EntitySet="users" />
+            <End Role="bitacora" EntitySet="bitacora" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Click_time_backend" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="activity_log">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="action" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="affected_entity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="entity_id" Type="Int32" Nullable="false" />
+          <Property Name="details" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="user" Relationship="Self.FK__activity___user___7A672E12" FromRole="activity_log" ToRole="users" />
+        </EntityType>
+        <EntityType Name="bitacora">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="time" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="meeting_type" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="location_platform" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="convener" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="participants" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="meeting_objective" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="discussed_topics" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="agreements_and_tasks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="conclusions" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="next_meeting" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="user" Relationship="Self.fk_bitacora_user" FromRole="bitacora" ToRole="users" />
+        </EntityType>
+        <EntityType Name="calendar_events">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="event_type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="start_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Precision="0" />
+          <Property Name="start_time" Type="Time" Precision="7" />
+          <Property Name="end_time" Type="Time" Precision="7" />
+          <Property Name="all_day" Type="Boolean" />
+          <Property Name="related_entity_id" Type="Int32" />
+          <Property Name="relation_type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="user" Relationship="Self.FK__calendar___user___619B8048" FromRole="calendar_events" ToRole="users" />
+        </EntityType>
+        <EntityType Name="contact">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="company" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="position" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="relationship" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="tax_id" Type="String" MaxLength="13" FixedLength="false" Unicode="false" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="user" Relationship="Self.FK__contacts__user_i__2E1BDC42" FromRole="contacts" ToRole="users" />
+          <NavigationProperty Name="meeting_contacts" Relationship="Self.FK__meeting_c__conta__52593CB8" FromRole="contacts" ToRole="meeting_contacts" />
+          <NavigationProperty Name="prospects" Relationship="Self.FK__prospects__conta__37A5467C" FromRole="contacts" ToRole="prospects" />
+        </EntityType>
+        <EntityType Name="file_attachments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="filename" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="file_type" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="file_size" Type="Int32" />
+          <Property Name="file_path" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="related_entity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="entity_id" Type="Int32" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="user" Relationship="Self.FK__file_atta__user___7E37BEF6" FromRole="file_attachments" ToRole="users" />
+        </EntityType>
+        <EntityType Name="meeting_contacts">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="meeting_id" Type="Int32" Nullable="false" />
+          <Property Name="contact_id" Type="Int32" Nullable="false" />
+          <Property Name="attendance_type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="confirmed" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="contact" Relationship="Self.FK__meeting_c__conta__52593CB8" FromRole="meeting_contacts" ToRole="contacts" />
+          <NavigationProperty Name="meeting" Relationship="Self.FK__meeting_c__meeti__5165187F" FromRole="meeting_contacts" ToRole="meetings" />
+        </EntityType>
+        <EntityType Name="meeting_projects">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="meeting_id" Type="Int32" Nullable="false" />
+          <Property Name="project_id" Type="Int32" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="meeting" Relationship="Self.FK__meeting_p__meeti__571DF1D5" FromRole="meeting_projects" ToRole="meetings" />
+          <NavigationProperty Name="project" Relationship="Self.FK__meeting_p__proje__5812160E" FromRole="meeting_projects" ToRole="projects" />
+        </EntityType>
+        <EntityType Name="meeting">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="meeting_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="start_time" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="end_time" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="timezone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="location" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="meeting_link" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="user_role" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="meeting_contacts" Relationship="Self.FK__meeting_c__meeti__5165187F" FromRole="meetings" ToRole="meeting_contacts" />
+          <NavigationProperty Name="meeting_projects" Relationship="Self.FK__meeting_p__meeti__571DF1D5" FromRole="meetings" ToRole="meeting_projects" />
+          <NavigationProperty Name="user" Relationship="Self.FK__meetings__user_i__49C3F6B7" FromRole="meetings" ToRole="users" />
+        </EntityType>
+        <EntityType Name="project">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="prospect_id" Type="Int32" Nullable="false" />
+          <Property Name="project_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="service_type" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="company" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="supervisor" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="start_date" Type="DateTime" Precision="0" />
+          <Property Name="estimated_end_date" Type="DateTime" Precision="0" />
+          <Property Name="actual_end_date" Type="DateTime" Precision="0" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="meeting_projects" Relationship="Self.FK__meeting_p__proje__5812160E" FromRole="projects" ToRole="meeting_projects" />
+          <NavigationProperty Name="prospect" Relationship="Self.FK__projects__prospe__403A8C7D" FromRole="projects" ToRole="prospects" />
+          <NavigationProperty Name="user" Relationship="Self.FK__projects__user_i__3F466844" FromRole="projects" ToRole="users" />
+          <NavigationProperty Name="tasks" Relationship="Self.FK__tasks__project_i__76969D2E" FromRole="projects" ToRole="tasks" />
+        </EntityType>
+        <EntityType Name="prospect">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="contact_id" Type="Int32" Nullable="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="status_date" Type="DateTime" Precision="7" />
+          <Property Name="closing_probability" Type="Int32" />
+          <Property Name="notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="next_contact_date" Type="DateTime" Precision="0" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="contact" Relationship="Self.FK__prospects__conta__37A5467C" FromRole="prospects" ToRole="contacts" />
+          <NavigationProperty Name="projects" Relationship="Self.FK__projects__prospe__403A8C7D" FromRole="prospects" ToRole="projects" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="task">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="project_id" Type="Int32" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="priority" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="due_date" Type="DateTime" Precision="0" />
+          <Property Name="completed_at" Type="DateTime" Precision="7" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="project" Relationship="Self.FK__tasks__project_i__76969D2E" FromRole="tasks" ToRole="projects" />
+          <NavigationProperty Name="user" Relationship="Self.FK__tasks__user_id__75A278F5" FromRole="tasks" ToRole="users" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password_hash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="active" Type="Boolean" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="activity_log" Relationship="Self.FK__activity___user___7A672E12" FromRole="users" ToRole="activity_log" />
+          <NavigationProperty Name="bitacoras" Relationship="Self.fk_bitacora_user" FromRole="users" ToRole="bitacora" />
+          <NavigationProperty Name="calendar_events" Relationship="Self.FK__calendar___user___619B8048" FromRole="users" ToRole="calendar_events" />
+          <NavigationProperty Name="contacts" Relationship="Self.FK__contacts__user_i__2E1BDC42" FromRole="users" ToRole="contacts" />
+          <NavigationProperty Name="file_attachments" Relationship="Self.FK__file_atta__user___7E37BEF6" FromRole="users" ToRole="file_attachments" />
+          <NavigationProperty Name="meetings" Relationship="Self.FK__meetings__user_i__49C3F6B7" FromRole="users" ToRole="meetings" />
+          <NavigationProperty Name="projects" Relationship="Self.FK__projects__user_i__3F466844" FromRole="users" ToRole="projects" />
+          <NavigationProperty Name="tasks" Relationship="Self.FK__tasks__user_id__75A278F5" FromRole="users" ToRole="tasks" />
+        </EntityType>
+        <Association Name="FK__activity___user___7A672E12">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="activity_log" Type="Self.activity_log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="activity_log">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_bitacora_user">
+          <End Role="users" Type="Self.user" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="bitacora" Type="Self.bitacora" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="bitacora">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__calendar___user___619B8048">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="calendar_events" Type="Self.calendar_events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="calendar_events">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__contacts__user_i__2E1BDC42">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="contacts" Type="Self.contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="contacts">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_c__conta__52593CB8">
+          <End Role="contacts" Type="Self.contact" Multiplicity="1" />
+          <End Role="meeting_contacts" Type="Self.meeting_contacts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="contacts">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_contacts">
+              <PropertyRef Name="contact_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__prospects__conta__37A5467C">
+          <End Role="contacts" Type="Self.contact" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="prospects" Type="Self.prospect" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="contacts">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="prospects">
+              <PropertyRef Name="contact_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_atta__user___7E37BEF6">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="file_attachments" Type="Self.file_attachments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="file_attachments">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_c__meeti__5165187F">
+          <End Role="meetings" Type="Self.meeting" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meeting_contacts" Type="Self.meeting_contacts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="meetings">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_contacts">
+              <PropertyRef Name="meeting_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_p__meeti__571DF1D5">
+          <End Role="meetings" Type="Self.meeting" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meeting_projects" Type="Self.meeting_projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="meetings">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_projects">
+              <PropertyRef Name="meeting_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meeting_p__proje__5812160E">
+          <End Role="projects" Type="Self.project" Multiplicity="1" />
+          <End Role="meeting_projects" Type="Self.meeting_projects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="projects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meeting_projects">
+              <PropertyRef Name="project_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meetings__user_i__49C3F6B7">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meetings" Type="Self.meeting" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meetings">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__projects__prospe__403A8C7D">
+          <End Role="prospects" Type="Self.prospect" Multiplicity="1" />
+          <End Role="projects" Type="Self.project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="prospects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="projects">
+              <PropertyRef Name="prospect_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__projects__user_i__3F466844">
+          <End Role="users" Type="Self.user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="projects" Type="Self.project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="projects">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tasks__project_i__76969D2E">
+          <End Role="projects" Type="Self.project" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="tasks" Type="Self.task" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="projects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="tasks">
+              <PropertyRef Name="project_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__tasks__user_id__75A278F5">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="tasks" Type="Self.task" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="tasks">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DB_clicktime" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="activity_log" EntityType="Self.activity_log" />
+          <EntitySet Name="bitacoras" EntityType="Self.bitacora" />
+          <EntitySet Name="calendar_events" EntityType="Self.calendar_events" />
+          <EntitySet Name="contacts" EntityType="Self.contact" />
+          <EntitySet Name="file_attachments" EntityType="Self.file_attachments" />
+          <EntitySet Name="meeting_contacts" EntityType="Self.meeting_contacts" />
+          <EntitySet Name="meeting_projects" EntityType="Self.meeting_projects" />
+          <EntitySet Name="meetings" EntityType="Self.meeting" />
+          <EntitySet Name="projects" EntityType="Self.project" />
+          <EntitySet Name="prospects" EntityType="Self.prospect" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="tasks" EntityType="Self.task" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <AssociationSet Name="FK__activity___user___7A672E12" Association="Self.FK__activity___user___7A672E12">
+            <End Role="users" EntitySet="users" />
+            <End Role="activity_log" EntitySet="activity_log" />
+          </AssociationSet>
+          <AssociationSet Name="fk_bitacora_user" Association="Self.fk_bitacora_user">
+            <End Role="users" EntitySet="users" />
+            <End Role="bitacora" EntitySet="bitacoras" />
+          </AssociationSet>
+          <AssociationSet Name="FK__calendar___user___619B8048" Association="Self.FK__calendar___user___619B8048">
+            <End Role="users" EntitySet="users" />
+            <End Role="calendar_events" EntitySet="calendar_events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__contacts__user_i__2E1BDC42" Association="Self.FK__contacts__user_i__2E1BDC42">
+            <End Role="users" EntitySet="users" />
+            <End Role="contacts" EntitySet="contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_c__conta__52593CB8" Association="Self.FK__meeting_c__conta__52593CB8">
+            <End Role="contacts" EntitySet="contacts" />
+            <End Role="meeting_contacts" EntitySet="meeting_contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__prospects__conta__37A5467C" Association="Self.FK__prospects__conta__37A5467C">
+            <End Role="contacts" EntitySet="contacts" />
+            <End Role="prospects" EntitySet="prospects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_atta__user___7E37BEF6" Association="Self.FK__file_atta__user___7E37BEF6">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_attachments" EntitySet="file_attachments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_c__meeti__5165187F" Association="Self.FK__meeting_c__meeti__5165187F">
+            <End Role="meetings" EntitySet="meetings" />
+            <End Role="meeting_contacts" EntitySet="meeting_contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_p__meeti__571DF1D5" Association="Self.FK__meeting_p__meeti__571DF1D5">
+            <End Role="meetings" EntitySet="meetings" />
+            <End Role="meeting_projects" EntitySet="meeting_projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meeting_p__proje__5812160E" Association="Self.FK__meeting_p__proje__5812160E">
+            <End Role="projects" EntitySet="projects" />
+            <End Role="meeting_projects" EntitySet="meeting_projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meetings__user_i__49C3F6B7" Association="Self.FK__meetings__user_i__49C3F6B7">
+            <End Role="users" EntitySet="users" />
+            <End Role="meetings" EntitySet="meetings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__projects__prospe__403A8C7D" Association="Self.FK__projects__prospe__403A8C7D">
+            <End Role="prospects" EntitySet="prospects" />
+            <End Role="projects" EntitySet="projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__projects__user_i__3F466844" Association="Self.FK__projects__user_i__3F466844">
+            <End Role="users" EntitySet="users" />
+            <End Role="projects" EntitySet="projects" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tasks__project_i__76969D2E" Association="Self.FK__tasks__project_i__76969D2E">
+            <End Role="projects" EntitySet="projects" />
+            <End Role="tasks" EntitySet="tasks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__tasks__user_id__75A278F5" Association="Self.FK__tasks__user_id__75A278F5">
+            <End Role="users" EntitySet="users" />
+            <End Role="tasks" EntitySet="tasks" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Click_time_backendStoreContainer" CdmEntityContainer="DB_clicktime">
+          <EntitySetMapping Name="activity_log">
+            <EntityTypeMapping TypeName="Click_time_backend.activity_log">
+              <MappingFragment StoreEntitySet="activity_log">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="action" ColumnName="action" />
+                <ScalarProperty Name="affected_entity" ColumnName="affected_entity" />
+                <ScalarProperty Name="entity_id" ColumnName="entity_id" />
+                <ScalarProperty Name="details" ColumnName="details" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bitacoras">
+            <EntityTypeMapping TypeName="Click_time_backend.bitacora">
+              <MappingFragment StoreEntitySet="bitacora">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="time" ColumnName="time" />
+                <ScalarProperty Name="meeting_type" ColumnName="meeting_type" />
+                <ScalarProperty Name="location_platform" ColumnName="location_platform" />
+                <ScalarProperty Name="convener" ColumnName="convener" />
+                <ScalarProperty Name="participants" ColumnName="participants" />
+                <ScalarProperty Name="meeting_objective" ColumnName="meeting_objective" />
+                <ScalarProperty Name="discussed_topics" ColumnName="discussed_topics" />
+                <ScalarProperty Name="agreements_and_tasks" ColumnName="agreements_and_tasks" />
+                <ScalarProperty Name="conclusions" ColumnName="conclusions" />
+                <ScalarProperty Name="next_meeting" ColumnName="next_meeting" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="calendar_events">
+            <EntityTypeMapping TypeName="Click_time_backend.calendar_events">
+              <MappingFragment StoreEntitySet="calendar_events">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="event_type" ColumnName="event_type" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="start_time" ColumnName="start_time" />
+                <ScalarProperty Name="end_time" ColumnName="end_time" />
+                <ScalarProperty Name="all_day" ColumnName="all_day" />
+                <ScalarProperty Name="related_entity_id" ColumnName="related_entity_id" />
+                <ScalarProperty Name="relation_type" ColumnName="relation_type" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="contacts">
+            <EntityTypeMapping TypeName="Click_time_backend.contact">
+              <MappingFragment StoreEntitySet="contacts">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="company" ColumnName="company" />
+                <ScalarProperty Name="position" ColumnName="position" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="relationship" ColumnName="relationship" />
+                <ScalarProperty Name="tax_id" ColumnName="tax_id" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="file_attachments">
+            <EntityTypeMapping TypeName="Click_time_backend.file_attachments">
+              <MappingFragment StoreEntitySet="file_attachments">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="filename" ColumnName="filename" />
+                <ScalarProperty Name="file_type" ColumnName="file_type" />
+                <ScalarProperty Name="file_size" ColumnName="file_size" />
+                <ScalarProperty Name="file_path" ColumnName="file_path" />
+                <ScalarProperty Name="related_entity" ColumnName="related_entity" />
+                <ScalarProperty Name="entity_id" ColumnName="entity_id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="meeting_contacts">
+            <EntityTypeMapping TypeName="Click_time_backend.meeting_contacts">
+              <MappingFragment StoreEntitySet="meeting_contacts">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="meeting_id" ColumnName="meeting_id" />
+                <ScalarProperty Name="contact_id" ColumnName="contact_id" />
+                <ScalarProperty Name="attendance_type" ColumnName="attendance_type" />
+                <ScalarProperty Name="confirmed" ColumnName="confirmed" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="meeting_projects">
+            <EntityTypeMapping TypeName="Click_time_backend.meeting_projects">
+              <MappingFragment StoreEntitySet="meeting_projects">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="meeting_id" ColumnName="meeting_id" />
+                <ScalarProperty Name="project_id" ColumnName="project_id" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="meetings">
+            <EntityTypeMapping TypeName="Click_time_backend.meeting">
+              <MappingFragment StoreEntitySet="meetings">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="meeting_date" ColumnName="meeting_date" />
+                <ScalarProperty Name="start_time" ColumnName="start_time" />
+                <ScalarProperty Name="end_time" ColumnName="end_time" />
+                <ScalarProperty Name="timezone" ColumnName="timezone" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="meeting_link" ColumnName="meeting_link" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="user_role" ColumnName="user_role" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="projects">
+            <EntityTypeMapping TypeName="Click_time_backend.project">
+              <MappingFragment StoreEntitySet="projects">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="prospect_id" ColumnName="prospect_id" />
+                <ScalarProperty Name="project_name" ColumnName="project_name" />
+                <ScalarProperty Name="service_type" ColumnName="service_type" />
+                <ScalarProperty Name="company" ColumnName="company" />
+                <ScalarProperty Name="supervisor" ColumnName="supervisor" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="estimated_end_date" ColumnName="estimated_end_date" />
+                <ScalarProperty Name="actual_end_date" ColumnName="actual_end_date" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="prospects">
+            <EntityTypeMapping TypeName="Click_time_backend.prospect">
+              <MappingFragment StoreEntitySet="prospects">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="contact_id" ColumnName="contact_id" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="status_date" ColumnName="status_date" />
+                <ScalarProperty Name="closing_probability" ColumnName="closing_probability" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="next_contact_date" ColumnName="next_contact_date" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="Click_time_backend.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tasks">
+            <EntityTypeMapping TypeName="Click_time_backend.task">
+              <MappingFragment StoreEntitySet="tasks">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="project_id" ColumnName="project_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="priority" ColumnName="priority" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="due_date" ColumnName="due_date" />
+                <ScalarProperty Name="completed_at" ColumnName="completed_at" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="Click_time_backend.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="active" ColumnName="active" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
